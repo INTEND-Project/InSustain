@@ -2,6 +2,8 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "additionalProperties": false,
   "properties": {
+    "command": {"type": "array", "items": {"type": "string"}},
+    "commandArgs": {"type": "array", "items": {"type": "string"}},
     "affinity": {
       "additionalProperties": true,
       "description": "For more information checkout: https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#affinity-and-anti-affinity",

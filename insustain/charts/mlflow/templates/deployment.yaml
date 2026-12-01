@@ -291,6 +291,12 @@ spec:
           {{- end }}
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
+          {{- if .Values.command }}
+          command:
+            {{- toYaml .Values.command | nindent 12 }}
+          args:
+            {{- toYaml .Values.commandArgs | nindent 12 }}
+          {{- else }}
           command: ["mlflow"]
           args:
             - server
@@ -331,6 +337,7 @@ spec:
           {{- end }}
           {{- range .Values.extraFlags }}
             - --{{ kebabcase . }}
+          {{- end }}
           {{- end }}
           ports:
             - name: {{ .Values.service.containerPortName }}
@@ -445,7 +452,7 @@ spec:
             {{- end }}
           {{- end }}
             - name: MLFLOW_S3_ENDPOINT_URL
-              value: "http://{{ .Release.Name }}-minio.{{ .Release.Namespace }}.svc.cluster.local:9000"
+              value: {{ (.Values.global.s3 | default dict).endpoint | default (printf "http://%s-%s.%s.svc.cluster.local:9000" .Release.Name ((.Values.global.s3 | default dict).provider | default "minio") .Release.Namespace) | quote }}
           {{- range $key, $value := .Values.extraEnvVars }}
           {{- if ne (upper $key) "MLFLOW_S3_ENDPOINT_URL" }}
             - name: {{ upper $key }}

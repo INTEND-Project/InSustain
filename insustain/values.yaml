@@ -12,7 +12,8 @@ global:
     prefix: insustain-
   minio: {}
   s3:
-    endpoint: http://minio.insustain.svc.cluster.local:9000
+    endpoint: ''
+    provider: minio
   postgresql:
     database: appdb
   monitoring:
@@ -39,7 +40,7 @@ backend:
     pm:
       port: 8887
   image:
-    digest: sha256:4b4d166d749119510be2e28535519a9fc3909c31138a2cb9ca6f0e35c281a1e7
+    digest: sha256:af4acccab162be0af90796a951271541826ffd10f22a9855091905841d2fb3f8
     pullPolicy: IfNotPresent
   serviceMonitor:
     enabled: true
@@ -51,7 +52,7 @@ backend:
 frontend:
   enabled: true
   image:
-    digest: sha256:c150c34bdf7660909131470226b63ef59e37aa732a8650b2e58a7d25e7c718d0
+    digest: sha256:750eb250ddb5e5a4f0070f2559c436eff949321209634933ed93b3346e60d53d
     pullPolicy: IfNotPresent
   backend:
     backend:
@@ -112,7 +113,7 @@ mlflow:
         keyOfAccessKeyId: rootUser
         keyOfSecretAccessKey: rootPassword
   extraEnvVars:
-    MLFLOW_S3_ENDPOINT_URL: http://minio.insustain.svc.cluster.local:9000
+    MLFLOW_S3_ENDPOINT_URL: ''
     MLFLOW_S3_IGNORE_TLS: 'true'
     MLFLOW_SERVER_ALLOWED_HOSTS: '*'
   service:

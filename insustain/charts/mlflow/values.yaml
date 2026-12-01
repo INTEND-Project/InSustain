@@ -246,6 +246,9 @@ mysql:
     database: "mlflow"
 
 # Mlflow blob storage settings
+command: []
+commandArgs: []
+
 artifactRoot:
   # -- Specifies if you want to enable proxied artifact storage access
   proxiedArtifactStorage: false

@@ -60,7 +60,7 @@ spec:
             - name: REPORT_PUSH_ALLOWED_HOSTS
               value: {{ join "," .Values.reportPush.allowedHosts | quote }}
             - name: MLFLOW_S3_ENDPOINT_URL
-              value: "http://{{ .Release.Name }}-minio.{{ .Release.Namespace }}.svc.cluster.local:9000"
+              value: {{ (.Values.global.s3 | default dict).endpoint | default (printf "http://%s-%s.%s.svc.cluster.local:9000" .Release.Name ((.Values.global.s3 | default dict).provider | default "minio") .Release.Namespace) | quote }}
             {{- with .Values.objectStore.existingSecret }}
             - name: AWS_ACCESS_KEY_ID
               valueFrom:
