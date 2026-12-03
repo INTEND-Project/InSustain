@@ -2,8 +2,8 @@ apiVersion: v2
 name: insustain
 description: A Helm chart for Kubernetes
 type: application
-version: 2.0.79
-appVersion: 2.0.79
+version: 2.0.83
+appVersion: 2.0.83
 dependencies:
 - condition: kepler.enabled
   name: kepler

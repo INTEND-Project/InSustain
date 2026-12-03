@@ -59,6 +59,18 @@ spec:
             {{- end }}
             - name: REPORT_PUSH_ALLOWED_HOSTS
               value: {{ join "," .Values.reportPush.allowedHosts | quote }}
+            {{- with .Values.planScoring }}
+            - name: PLAN_SCORING_MODEL_NAME
+              value: {{ .modelName | quote }}
+            {{- if .modelVersion }}
+            - name: PLAN_SCORING_MODEL_VERSION
+              value: {{ .modelVersion | quote }}
+            {{- end }}
+            {{- if .referenceCpuCores }}
+            - name: PLAN_SCORING_REFERENCE_CPU_CORES
+              value: {{ .referenceCpuCores | quote }}
+            {{- end }}
+            {{- end }}
             - name: MLFLOW_S3_ENDPOINT_URL
               value: {{ (.Values.global.s3 | default dict).endpoint | default (printf "http://%s-%s.%s.svc.cluster.local:9000" .Release.Name ((.Values.global.s3 | default dict).provider | default "minio") .Release.Namespace) | quote }}
             {{- with .Values.objectStore.existingSecret }}

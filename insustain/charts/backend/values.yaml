@@ -12,6 +12,14 @@ auth:
 reportPush:
   allowedHosts: []
 
+# Plan mode of POST /api/ml/predict. referenceCpuCores is the reference
+# capacity for the 0-10 score: the total CPU cores of the reference worker
+# nodes (e.g. 3 workers x 8 cores = 24). Empty = plan mode answers 503 scoring_not_configured.
+planScoring:
+  modelName: gate-chain-cpu
+  modelVersion: ""
+  referenceCpuCores: ""
+
 prometheus:
   namespace: monitoring
   serviceName: prometheus-operated
