@@ -109,6 +109,19 @@ graphdb:
 trainingScheduler:
   enabled: false
 
+# GreenStreams storage-plan energy evaluation (POST/GET /api/greenstreams/plans):
+# estimates the energy band of CDN storage plans against the live catalogue.
+# Off by default: leave storageApiUrl empty to disable; then no GREENSTREAMS_* env
+# is rendered and both routes answer 503 greenstreams_not_configured. Set these
+# only in the UC overlay; they are resolved from inside the pod.
+#   storageApiUrl         catalogue (storage-api) base URL
+#   tierGateways          tier -> S3 gateway for size HEAD, "hot=http://...,cold=http://..."
+#   cacheInactiveSeconds  edge-cache idle window T, in seconds
+greenstreams:
+  storageApiUrl: ""
+  tierGateways: ""        # "hot=http://...,cold=http://..."
+  cacheInactiveSeconds: 3600
+
 # Extra environment variables for the backend container, in Kubernetes env
 # format. Use it for settings the chart does not expose as values, e.g.
 # TELENOR_TRIGGER_* or LOG_LEVEL. Do not repeat a variable the chart already

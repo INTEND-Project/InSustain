@@ -156,6 +156,21 @@ spec:
               value: {{ . | quote }}
             {{- end }}
             {{- end }}
+            {{- /*
+              GreenStreams storage-plan evaluation. Rendered only when the
+              storage-api URL is set (the UC overlay); otherwise the plan routes
+              answer 503 greenstreams_not_configured.
+            */}}
+            {{- with .Values.greenstreams }}
+            {{- if .storageApiUrl }}
+            - name: GREENSTREAMS_STORAGE_API_URL
+              value: {{ .storageApiUrl | quote }}
+            - name: GREENSTREAMS_TIER_GATEWAYS
+              value: {{ .tierGateways | quote }}
+            - name: GREENSTREAMS_CACHE_INACTIVE_SECONDS
+              value: {{ .cacheInactiveSeconds | default 3600 | toString | quote }}
+            {{- end }}
+            {{- end }}
             {{- with .Values.extraEnv }}
             {{- toYaml . | nindent 12 }}
             {{- end }}
