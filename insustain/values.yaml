@@ -40,7 +40,7 @@ backend:
     pm:
       port: 8887
   image:
-    digest: sha256:7e8c01f844d8cdeae00ee850b7b6e3303833effce545d85d377ff29fc5bba1e3
+    digest: sha256:a34a1166caf6d469f46799b3767733f1901deed6bcac183aafcfcd5dffc3646e
     pullPolicy: IfNotPresent
   serviceMonitor:
     enabled: true
@@ -52,7 +52,7 @@ backend:
 frontend:
   enabled: true
   image:
-    digest: sha256:4c4ee04312ab95bb1b2807d450395937b6daf0b00e7c2a3985fd21446c20240a
+    digest: sha256:6556db8db082a1f63db31f12898b8e9b0f49dd2360e52bde9d36ebb0c9039290
     pullPolicy: IfNotPresent
   backend:
     backend:
